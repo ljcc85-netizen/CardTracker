@@ -18,8 +18,8 @@ data class Transaction(
 object CardStorage {
     private const val PREF_NAME = "card_tracker_prefs"
     private const val KEY_TXS = "transactions"
-    private const val KEY_TARGET_SHINHAN = "target_shinhan"
-    private const val KEY_TARGET_HYUNDAI = "target_hyundai"
+    private const val KEY_TARGET_WOORI = "target_woori"
+    private const val KEY_TARGET_NH = "target_nh"
 
     fun getCurrentMonthKey(): String {
         return SimpleDateFormat("yyyy-MM", Locale.KOREA).format(Date())
@@ -27,19 +27,18 @@ object CardStorage {
 
     fun getTarget(context: Context, cardName: String): Long {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        val key = if (cardName == "신한카드") KEY_TARGET_SHINHAN else KEY_TARGET_HYUNDAI
+        val key = if (cardName == "우리카드") KEY_TARGET_WOORI else KEY_TARGET_NH
         return prefs.getLong(key, 300000L) // 기본 목표 실적 30만원
     }
 
     fun setTarget(context: Context, cardName: String, amount: Long) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        val key = if (cardName == "신한카드") KEY_TARGET_SHINHAN else KEY_TARGET_HYUNDAI
+        val key = if (cardName == "우리카드") KEY_TARGET_WOORI else KEY_TARGET_NH
         prefs.edit().putLong(key, amount).apply()
     }
 
     fun addTransaction(context: Context, tx: Transaction) {
         val list = getAllTransactions(context).toMutableList()
-        // 3초 이내 동일 내용 중복 알림 방지
         val isDuplicate = list.any {
             it.cardName == tx.cardName && it.amount == tx.amount && Math.abs(it.timestamp - tx.timestamp) < 3000
         }
