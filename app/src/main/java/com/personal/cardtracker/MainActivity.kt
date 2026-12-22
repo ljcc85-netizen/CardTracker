@@ -64,7 +64,6 @@ class MainActivity : AppCompatActivity() {
     private fun renderUI() {
         rootLayout.removeAllViews()
 
-        // 1. 알림 권한 상태 배너
         if (!isNotificationPermissionGranted()) {
             val warnBtn = Button(this).apply {
                 text = "⚠️ 알림 접근 권한 허용하기 (필수)"
@@ -77,7 +76,6 @@ class MainActivity : AppCompatActivity() {
             rootLayout.addView(warnBtn)
         }
 
-        // 2. 상단 월 표시 및 수동 추가 버튼
         val headerRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -101,11 +99,9 @@ class MainActivity : AppCompatActivity() {
 
         val monthTxs = CardStorage.getThisMonthTransactions(this)
 
-        // 3. 신한카드 & 현대카드 실적 카드 박스
-        rootLayout.addView(createCardSummaryBox("신한카드", "#0046FF", monthTxs))
-        rootLayout.addView(createCardSummaryBox("현대카드", "#111111", monthTxs))
+        rootLayout.addView(createCardSummaryBox("우리카드", "#0066B3", monthTxs))
+        rootLayout.addView(createCardSummaryBox("농협카드", "#007A33", monthTxs))
 
-        // 4. 이번 달 결제 내역 리스트
         val listHeader = TextView(this).apply {
             text = "이번 달 자동 집계 내역 (터치 시 실적 제외/포함)"
             textSize = 15f
@@ -117,7 +113,7 @@ class MainActivity : AppCompatActivity() {
 
         if (monthTxs.isEmpty()) {
             val emptyText = TextView(this).apply {
-                text = "아직 집계된 결제 알림이 없습니다.\n신한·현대카드 앱 알림이 오면 자동으로 기록됩니다."
+                text = "아직 집계된 결제 알림이 없습니다.\n우리·농협카드 앱 알림이 오면 자동으로 기록됩니다."
                 setTextColor(Color.GRAY)
                 setPadding(20, 40, 20, 40)
                 gravity = Gravity.CENTER
@@ -272,14 +268,14 @@ class MainActivity : AppCompatActivity() {
             setPadding(48, 24, 48, 12)
         }
         val spinner = Spinner(this).apply {
-            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, arrayOf("신한카드", "현대카드"))
+            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item, arrayOf("우리카드", "농협카드"))
         }
         val amountInput = EditText(this).apply {
             hint = "결제 금액 (예: 15000)"
             inputType = InputType.TYPE_CLASS_NUMBER
         }
         val memoInput = EditText(this).apply {
-            hint = "사용처 메모 (예: 스타벅스)"
+            hint = "사용처 메모 (예: 하나로마트)"
         }
         layout.addView(spinner)
         layout.addView(amountInput)
