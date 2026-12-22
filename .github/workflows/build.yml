@@ -19,9 +19,12 @@ jobs:
         uses: android-actions/setup-android@v3
       - name: Build Debug APK
         run: |
-          gradle wrapper --gradle-version 8.7
+          gradle --version || true
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 8.7
+          fi
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
